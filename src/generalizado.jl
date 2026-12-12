@@ -458,6 +458,17 @@ function montaF_geral(f::Function, malha::Malha)
     return F[1:neq]
 end
 
+valor_coeficiente(c::Number, x) = c
+valor_coeficiente(c, x) = c(x...)
+
+function forma_poisson(α, β)
+    function pseudo_a(termos::TermosEquacao)
+        (; u, v, ∇u, ∇v, x) = termos
+        return valor_coeficiente(β, x) * dot(u, v) + valor_coeficiente(α, x) * dot(∇u, ∇v)
+    end
+    return pseudo_a
+end
+
 """
     solve_sys_poisson(run_values::RunValues, malha::Malha)
 
@@ -478,15 +489,7 @@ Monta e soluciona o sistema linear KC = F, considerando o problema com equação
 function solve_sys_poisson(run_values::RunValues, malha::Malha)
     (; α, β, f) = run_values
 
-    function pseudo_a(termos_equacao::TermosEquacao)
-        (; ∇u, ∇v, u, v) = termos_equacao
-
-        return β * dot(u, v) + α * dot(∇u, ∇v)
-    end
-
-    C = solve_sys(f, malha, pseudo_a)
-
-    return C
+    return solve_sys(f, malha, forma_poisson(α, β))
 end
 
 """

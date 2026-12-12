@@ -27,6 +27,8 @@ export erro_L2, convergence_test!
 
 export format, showEQ
 
+export solve_transiente_1D
+
 include("utils.jl")
 
 include("bases.jl")
@@ -38,6 +40,8 @@ include("examples.jl")
 include("phis.jl")
 
 include("generalizado.jl")
+
+include("transiente.jl")
 
 include("convergence.jl")
 

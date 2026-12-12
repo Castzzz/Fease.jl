@@ -17,17 +17,13 @@ function caso_1D()
     # Define a malha com os valores atribuídos acima.
     malha = Fease.monta_malha_1D_uniforme(baseType, Nx1, a, b, fronteira)
 
-    # Define os parâmetros da equação a ser resolvida.
-    example = 1
+    # Exemplo 4 estacionário: α(x) = 1 + x, β(x) = 2 + x² e u(x) = x(1 - x).
+    example = 4
     run_values = examples_1D(example)
     (; α, β, f) = run_values
 
-    # Define o pseudo operador linear a(u,v).
-    function pseudo_a(termos_equacao)
-        (; ∇u, ∇v, u, v) = termos_equacao
-
-        return β * dot(u, v) + α * dot(∇u, ∇v)
-    end
+    # A mesma forma aceita números ou funções na solução e no estudo de convergência.
+    pseudo_a = Fease.forma_poisson(α, β)
 
     # Monta e resolve o sistema linear relacionado a esta equação.
     c = solve_sys(f, malha, pseudo_a)

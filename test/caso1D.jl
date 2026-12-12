@@ -1,6 +1,5 @@
-function single_run_1D(example)
+function single_run_1D(example, ne=8)
     run_values = examples_1D(example)
-    ne = 2^3
 
     a, b = 0, 1
 
@@ -33,4 +32,15 @@ end
         0.7079372764182131
         0.38313289314565724]
     @test single_run_1D(2) ≈ correct_result_ex2
+end
+
+@testset "Difusão e reação variáveis em 1D" begin
+    u = examples_1D(4).u
+    erros = map((8, 16, 32)) do ne
+        x = (1:(ne - 1)) ./ ne
+        maximum(abs.(single_run_1D(4, ne) .- u.(x)))
+    end
+    @test erros[2] < erros[1] / 3
+    @test erros[3] < erros[2] / 3
+    @test erros[3] < 1e-4
 end

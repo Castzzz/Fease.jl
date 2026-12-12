@@ -4,8 +4,8 @@
 Valores que definem parâmetros de um problema.
 
 # Campos
-- `α::Float64`: Coeficiente α
-- `β::Float64`: Coeficiente β
+- `α`: Coeficiente alpha, constante ou função de x.
+- `β`: Coeficiente beta, constante ou função de x.
 - `γ::Float64`: Coeficiente γ
 - `f::Function`: Função que represnenta o lado direito da equação do problema.
 - `u::Function`: Função que representa a solução analítica da equação do problema.
@@ -88,12 +88,23 @@ function examples_1D(case)
     return RunValues(alpha, beta, gamma, f, u)
   end
 
+  function example4()
+    alpha(x) = 1 + x
+    beta(x) = 2 + x^2
+    u(x) = x * (1 - x)
+    # f = -alpha_x(x) * u_x(x) - alpha(x) * u_xx(x) + beta(x) * u(x)
+    f(x) = 1 + 4x + beta(x) * u(x)
+    return RunValues(alpha, beta, 0.0, f, u)
+  end
+
   if case == 1
     return example1()
   elseif case == 2
     return example2()
   elseif case == 3
     return example3()
+  elseif case == 4
+    return example4()
   else
     error("Exemplo inexistente")
   end
